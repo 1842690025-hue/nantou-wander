@@ -1,0 +1,36 @@
+/* Survey photography lives inside the existing ivory and navy interface. */
+.store-photo{display:block;width:100%;height:100%;object-fit:cover;border-radius:3px}
+.shop-picture{overflow:hidden;border-radius:4px}
+.store-source{display:block;font-size:8px;color:#60746c;margin-bottom:3px;letter-spacing:.2px}
+.store-source.pending{color:#986331}.shop-info h3{overflow-wrap:anywhere}
+.detail-art.has-photo{height:auto;display:block;background:#e9e4d7}
+.detail-photo-open{display:block;width:100%;padding:0;position:relative}
+.detail-photo-open img{display:block;width:100%;height:240px;object-fit:contain}
+.detail-photo-open>span{position:absolute;bottom:9px;left:10px;padding:5px 8px;border-radius:3px;font-size:9px;color:#fffaf0;background:#243747df}
+.detail-art.has-photo>.icon-button{z-index:2;top:10px;right:10px;width:31px;height:31px}
+.detail-photo-nav{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:8px 14px;border-bottom:1px solid var(--line);font-size:10px;color:var(--muted)}
+.detail-photo-nav button{width:36px;min-height:30px;border:1px solid var(--line);border-radius:3px;background:#faf7ee;color:var(--ink);font-size:16px}
+.detail-photo-nav button:disabled{opacity:.3}
+.detail-body .name-pending-note,.detail-body .survey-store-note{padding:9px 10px;background:#efe6d3;border-left:2px solid #c59b61;font-size:10px;line-height:1.7}
+.detail-map-link{display:flex;align-items:center;gap:6px;margin-top:14px;padding:10px 0;font-size:11px;color:var(--navy);border-bottom:1px solid var(--line);width:100%;text-align:left}
+.detail-map-link svg{width:16px;height:16px;flex:none}
+.photo-dialog{width:100%;height:100dvh;max-height:100dvh;max-width:100%;border:0;border-radius:0;background:var(--paper);margin:0;padding:0}
+.photo-dialog[open]{display:flex;flex-direction:column}
+.photo-dialog header{display:flex;align-items:center;gap:12px;padding:18px 16px;border-bottom:1px solid var(--line)}
+.photo-dialog h2{font-size:15px;line-height:1.6;flex:1;overflow-wrap:anywhere;color:var(--navy)}
+.photo-full-stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;background:#eae6dc;overflow:auto}
+.photo-full-stage img{width:100%;height:100%;object-fit:contain}
+.photo-dialog .detail-photo-nav{padding:14px 18px max(20px,env(safe-area-inset-bottom));flex:none}
+.merchant-detail-preview> :not(#detail-dialog):not(#photo-dialog){display:none}
+.merchant-detail-preview #detail-dialog[open]{max-height:calc(100dvh - 24px);overscroll-behavior:contain}
+.merchant-detail-preview #detail-dialog::backdrop{background:transparent;backdrop-filter:none}
+.preview-stop-art{overflow:hidden;border-radius:3px}.preview-stop-art img{width:48px;height:60px;object-fit:cover}
+.map-shortcuts{gap:6px}.map-shortcuts button{font-size:10px;padding:5px 8px;white-space:nowrap}
+.map-survey-note{font-size:8px;line-height:1.5;align-items:center}.map-survey-note>span:first-child{max-width:53%}
+/* Preserve every storefront at overview; reveal compact icons at close range. */
+.roam-map-scroll:not(.is-survey-detail) .survey-poi{width:12px;height:16px;border:0;border-radius:50%;background:transparent!important;box-shadow:none}
+.roam-map-scroll:not(.is-survey-detail) .survey-poi svg{visibility:hidden}
+.roam-map-scroll:not(.is-survey-detail) .survey-poi:before{content:'';position:absolute;left:3px;top:5px;width:6px;height:6px;border-radius:50%;background:var(--poi-color);box-shadow:0 0 0 1px #f1ede2}
+.roam-map-scroll:not(.is-survey-detail) .survey-poi:hover:before,.roam-map-scroll:not(.is-survey-detail) .survey-poi:focus-visible:before{box-shadow:0 0 0 1px #f1ede2,0 0 0 2px #243747}
+.roam-map-scroll.is-survey-detail .survey-poi{width:24px;height:26px}
+.endpoint-hint{font-size:10px;line-height:1.6;color:var(--muted);margin:9px 0 0}

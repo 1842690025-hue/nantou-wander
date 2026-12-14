@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f6f2e9">
+  <meta name="description" content="选一点喜欢，走一段南头。为你组合吃喝、艺术、手作与历史的古城漫游路线。">
+  <title>南头漫游 · 选一点喜欢，走一段南头</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="typography.css">
+  <link rel="stylesheet" href="route-map.css">
+  <link rel="stylesheet" href="roam.css">
+  <link rel="stylesheet" href="doodle.css">
+  <link rel="stylesheet" href="journey.css">
+  <link rel="stylesheet" href="identity.css">
+  <link rel="stylesheet" href="survey.css?v=20261215-signs">
+  <link rel="stylesheet" href="category-logos.css?v=20261207">
+  <link rel="stylesheet" href="departure.css?v=20261207">
+  <link rel="stylesheet" href="streamline.css?v=20261215-profile">
+  <link rel="stylesheet" href="street-row.css?v=20261215-signs">
+  <link rel="stylesheet" href="visitor-nav.css?v=20261215-profile">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="site-header">
+    <button class="brand" data-action="home" aria-label="南头漫游首页"><span id="brand-icon"></span><span>南头古城<small>NAN TOU CITY</small></span></button>
+  </header>
+
+  <main id="main">
+    <section id="discover-view" class="discover-view" aria-label="选择漫游兴趣">
+      <div class="planner-side">
+        <div class="home-heading"><h1>今天，想怎么逛？</h1><button class="roam-entry" data-action="roam">自由漫游 <span>↗</span></button></div>
+        <div class="planner-heading"><h2>选几个喜欢的</h2><span class="multi-badge">可多选</span>
+          <div class="selection-line"><span id="selected-summary" aria-live="polite">每一种喜欢，都值得顺路去看看。</span><button id="clear-selection" class="text-button" data-action="clear" hidden>清空</button></div>
+        </div>
+        <p class="section-intro">点图标看店铺，勾选后每类至少去一家。</p>
+        <div id="interest-grid" class="interest-grid" aria-label="兴趣标签"></div>
+        <div class="time-row auto-time-row"><span class="time-label">游玩时间</span><span>系统按路线安排</span></div>
+        <fieldset class="departure-field"><legend>从哪里出发</legend><div class="departure-options"><label><input type="radio" name="origin" aria-label="从当前位置出发" value="current"><span>当前位置</span></label><label><input type="radio" name="origin" aria-label="从南门出发" value="south" checked><span>南门</span></label><label><input type="radio" name="origin" aria-label="从东门出发" value="east"><span>东门</span></label></div><div class="departure-caption"><span id="origin-note">从南门开始这一程</span><button class="text-button" data-action="pick-origin-hotel">从住宿出发 ↗</button></div></fieldset>
+        <p class="end-caption" id="end-summary">终点自动选择较近的南门或北门</p>
+        <button class="browse-button" data-action="browse"><span class="browse-illustration" data-icon="store"></span><b>挑选必去店铺</b><span id="browse-summary">查看全部</span><span aria-hidden="true">›</span></button>
+      </div>
+    </section>
+
+    <section id="plans-view" class="plans-view" hidden aria-label="选择路线方案" tabindex="-1"></section>
+    <section id="route-view" class="route-view" hidden aria-label="路线预览" tabindex="-1"></section>
+  </main>
+  <div id="mobile-action" class="mobile-action"><div class="visually-hidden"><span id="mobile-selected">先选一点喜欢</span><small id="mobile-meta">系统安排时间</small></div><button class="primary-button generate-button" data-action="generate" disabled>生成路线</button></div>
+
+  <nav class="visitor-nav" aria-label="底部导航">
+    <button type="button" data-visitor-tab="home" aria-current="page">
+      <svg viewBox="0 0 28 28" aria-hidden="true">
+        <path class="tab-wash" d="M4 13 13 4l11 8 .5 13-20 .5Z"/>
+        <path d="M2.7 13Q8 7.8 13.1 2.7L25 12.6M3.6 12.4l.8 12.4 19.6-.6-.6-12.5M11 24.4l-.2-5.7c-.2-5.5 5.9-6 6.2-.3l.3 5.6"/>
+      </svg>
+      首页
+    </button>
+    <button type="button" data-visitor-tab="events">
+      <svg viewBox="0 0 28 28" aria-hidden="true">
+        <path class="tab-wash" d="M3 12 13 3l12 3-11 9Z"/>
+        <path d="M2.8 11.2 13 2.8l11.6 2.8-10.8 8.1L2.8 11.2ZM7.8 12.6 3.1 17l11.3 2.6L25 11.5l-5.8-1.6M8 18.4l-4.4 4L15 25.3l10.5-8.5-5.4-1.2"/>
+      </svg>
+      活动
+    </button>
+    <button type="button" data-visitor-tab="me">
+      <svg viewBox="0 0 28 28" aria-hidden="true">
+        <path class="tab-wash" d="M13 13q6 .5 10 12L6 26Z"/>
+        <path d="M13.2 12.1C7 12.7 6.7 1.8 13.3 2.6c6.5.8 5.2 8.2-.1 9.5ZM12.6 12.3c-3.7 1.6-5.1 7.9-6.5 12.6l16.8-.6c-2.5-6.4-5.3-11-9.2-12.1"/>
+      </svg>
+      个人中心
+    </button>
+  </nav>
+  <dialog id="visitor-dialog" aria-labelledby="visitor-title">
+    <header class="visitor-head">
+      <button type="button" data-close="visitor-dialog" aria-label="返回"><span data-icon="back"></span></button>
+      <h1 id="visitor-title"></h1>
+    </header>
+    <div id="visitor-content"></div>
+  </dialog>
+  <dialog id="shop-dialog" class="sheet-dialog" aria-labelledby="shop-title"><div class="sheet-top"><div><p class="eyebrow">A FEW LITTLE FINDS</p><h2 id="shop-title">小店，慢慢挑。</h2></div><button class="icon-button" data-close="shop-dialog" aria-label="关闭店铺面板"><span data-icon="close"></span></button></div><div class="sheet-intro"><p id="shop-intro">按兴趣挑选，喜欢就盖个「必去」。</p><span class="demo-pill">实地调研</span></div><div class="search-field"><span data-icon="search"></span><input id="shop-search" type="search" placeholder="搜店名、面包、艺术…" aria-label="搜索店铺"></div><div id="shop-filters" class="shop-filters"></div><div id="shop-subfilters" class="shop-subfilters" aria-label="二级标签筛选"></div><div id="shop-list" class="shop-list"></div><div class="sheet-bottom"><span id="must-summary" aria-live="polite">还没有标记必去店铺</span><button id="shop-finish" class="primary-button compact" data-close="shop-dialog">选好了</button></div></dialog>
+  <dialog id="detail-dialog" class="detail-dialog" aria-labelledby="detail-title"></dialog>
+  <dialog id="photo-dialog" class="photo-dialog" aria-labelledby="photo-title"></dialog>
+  <dialog id="saved-dialog" class="sheet-dialog saved-dialog" aria-labelledby="saved-title"><div class="sheet-top"><div><p class="eyebrow">KEEP A LITTLE PLAN</p><h2 id="saved-title">我的漫游路线</h2></div><button class="icon-button" data-close="saved-dialog" aria-label="关闭已保存路线"><span data-icon="close"></span></button></div><div id="saved-list"></div><p class="save-local-note">路线保存在当前浏览器，随时回来接着挑。</p></dialog>
+  <dialog id="utility-dialog" class="sheet-dialog utility-dialog" aria-labelledby="utility-title"></dialog>
+  <dialog id="map-dialog" class="expanded-map-dialog" aria-labelledby="expanded-map-title"></dialog>
+  <dialog id="roam-dialog" class="roam-dialog" aria-labelledby="roam-title"></dialog>
+  <dialog id="route-card-dialog" class="sheet-dialog route-card-dialog" aria-labelledby="route-card-title">
+    <header class="sheet-top">
+      <h2 id="route-card-title">分享路线</h2>
+      <button class="icon-button" data-close="route-card-dialog" aria-label="关闭路线卡片" autofocus><span data-icon="close"></span></button>
+    </header>
+    <div class="route-card-preview" tabindex="0" aria-label="路线卡片预览，可滚动查看">
+      <img id="route-card-image" alt="" hidden>
+      <p id="route-card-status" role="status" aria-live="polite"></p>
+    </div>
+    <footer id="route-card-actions" class="route-card-actions" hidden>
+      <button class="secondary-button" id="route-card-share" data-action="share-card-image" hidden>分享图片</button>
+      <a class="primary-button" id="route-card-save" download>保存图片</a>
+    </footer>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="illustrations.js"></script>
+  <script src="category-logos.js?v=20261207"></script>
+  <script src="doodle-art.js?v=20261207-logos"></script>
+  <script src="places.js?v=20261208-auto"></script>
+  <script src="street-network.js?v=20261215-walk"></script>
+  <script src="planner.js?v=20261215-walk"></script>
+  <script src="route-map.js?v=20261215-walk"></script>
+  <script src="paper-fronts.js"></script>
+  <script src="street-row.js?v=20261215-walk"></script>
+  <script src="route-walk.js?v=20261215-walk"></script>
+  <script src="roam.js?v=20261215-tabs"></script>
+  <script src="route-card.js?v=20261215-walk"></script>
+  <script src="merchant-store.js?v=20261213-login"></script>
+  <script src="app.js?v=20261215-profile"></script>
+  <script src="visitor-nav.js?v=20261215-profile"></script>
+  <script src="merchant-visitor.js?v=20261215-tabs"></script>
+</body>
+</html>

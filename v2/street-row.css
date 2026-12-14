@@ -1,0 +1,96 @@
+/* Above the original eight scales, show both sides of the street in one view. */
+.nt-frontages {display:none}
+.nt-near .nt-frontages {display:block}
+.nt-near .street-map .nt-base > :not(.survey-road-curb):not(.survey-road),
+.nt-near .street-map :is(.map-route-arrows,.map-pin-leaders,a),
+#roam-map-scroll.nt-near .map-world :is(button.map-poi,button.map-place-name) {display:none}
+#roam-map-scroll.nt-near .map-world{
+ background:#f3eadf;
+ background-image:var(--nt-texture),var(--nt-wallpaper);
+ background-size:121px 121px,405px 337px;
+}
+.nt-near .street-map .nt-base :is(.survey-road-curb,.survey-road) path,
+.nt-near .street-map :is(.map-route-halo,.map-route-line){vector-effect:non-scaling-stroke}
+.nt-near .street-map .nt-base .survey-road-curb path{stroke:#dcc5ab;stroke-width:46px}
+.nt-near .street-map .nt-base .survey-road path{stroke:#fff0dc;stroke-width:44px}
+.nt-near .street-map .nt-base .survey-road-curb path:nth-child(n+3){stroke-width:34px}
+.nt-near .street-map .nt-base .survey-road path:nth-child(n+3){stroke-width:32px}
+.nt-near .street-map .nt-base .survey-road-curb path:last-child{stroke-width:26px}
+.nt-near .street-map .nt-base .survey-road path:last-child{stroke-width:24px}
+.nt-near .street-map .map-route-halo{stroke-width:9px}
+.nt-near .street-map .map-route-line{stroke-width:5px}
+#roam-map-scroll.nt-near .map-stop{left:var(--entry-x)!important;top:calc(var(--entry-y) + var(--pin-shift))!important;z-index:8}
+.nt-frontages .nt-street-text{position:absolute;font:500 12px/1.2 "PingFang SC",sans-serif;color:#887355;letter-spacing:.09em;pointer-events:none;white-space:nowrap}
+.nt-frontages .nt-door{display:block;position:absolute;isolation:isolate;transform:translate(-50%,-50%);padding:0;margin:0;border:0;background:none;color:#18334e;line-height:1.2;z-index:2;touch-action:pan-x pan-y;overflow:visible;outline-offset:1px;border-radius:0;cursor:pointer}
+.nt-frontages .nt-door:active{transform:translate(-50%,-50%);opacity:.88}
+.nt-frontages .nt-door.current{z-index:3}
+.nt-frontages .nt-facade,.nt-frontages .nt-facade svg,.nt-frontages .nt-charm svg{display:block;width:100%;height:100%;overflow:hidden}
+.nt-frontages .nt-facade{filter:drop-shadow(1px 2px 1px #7e5c4238)}
+.nt-frontages .nt-charm{
+ position:absolute;display:block;left:50%;transform:translateX(-50%);min-width:0;white-space:nowrap;background-color:#fffaf1;background-image:var(--nt-texture);
+ box-shadow:0 2px 4px #72523235,inset 0 1px #fffaf0;
+}
+.nt-frontages .nt-charm{width:var(--charm);height:var(--charm);border-radius:50%;overflow:hidden;box-shadow:1px 2px 3px #75563b56,inset 0 1px #fff9ec}
+.nt-frontages .nt-charm svg{transform:scale(1.03)}
+.nt-direction{position:absolute;display:block;z-index:1;width:7px;height:7px;border-style:solid;border-color:#fff8ee;border-width:2px 2px 0 0;pointer-events:none}
+.nt-neargate{position:absolute;display:grid;width:96px;transform:translate(-50%,-50%);text-align:center;justify-items:center;pointer-events:none}
+.nt-neargate span{color:#243747;padding:3px 6px;border-radius:6px;background:#fff9ee;font:600 13px "PingFang SC",sans-serif}
+.nt-neargate svg{display:block;width:96px;height:81px}
+.nt-near .map-stop.is-map-focused{border-radius:50%}
+
+
+/* Signboards always belong to their door or survey button. The triangle and
+   its fine extension indicate the exact centre even on staggered rows. */
+#roam-map-scroll .map-world [data-sign-side]{
+ --sign-bg:#fffaf1; --sign-fg:#18334e;
+ font:600 11px/1.24 "PingFang SC",system-ui,sans-serif;
+ display:block;position:absolute;z-index:3;box-sizing:border-box;
+ text-align:center!important;white-space:normal;overflow-wrap:normal;
+ color:var(--sign-fg);background:var(--sign-bg);border:0;border-radius:5px;
+ width:max-content;min-height:0;max-width:96px;padding:3px 5px;
+ box-shadow:0 1.5px 3px #69544038,inset 0 1px #ffffff36;
+ margin-left:var(--nudge,0px);translate:none;overflow:visible;touch-action:pan-x pan-y;
+}
+#roam-map-scroll:not(.nt-near) .map-world .street-map .map-shop-name{display:none}
+#roam-map-scroll .map-world .map-place-name{--gap:10px;visibility:hidden}
+#roam-map-scroll .map-world .map-place-name.has-sign{visibility:visible}
+#roam-map-scroll.is-survey-detail .map-world .map-place-name{--gap:21px}
+#roam-map-scroll:not(.is-survey-detail) .map-world .map-place-name{
+ font-size:10px;max-width:82px;padding:3px 4px;
+}
+#roam-map-scroll .map-world .map-place-name.up{transform:translate(-50%,calc(-100% - var(--gap) - var(--lift,0px)))}
+#roam-map-scroll .map-world .map-place-name.down{transform:translate(-50%,calc(var(--gap) + var(--lift,0px)))}
+#roam-map-scroll .map-world .map-place-name.left{transform:translate(calc(-100% - var(--gap)),-50%)}
+#roam-map-scroll .map-world .map-place-name.right{transform:translate(var(--gap),-50%)}
+#roam-map-scroll .map-world :is(.map-place-name.is-map-focused,.map-place-name[data-journey-stop],.nt-caption){
+ --sign-bg:#1c3551;--sign-fg:#fffcf7
+}
+#roam-map-scroll .map-world .nt-caption{
+ left:50%;transform:translateX(-50%);max-width:clamp(80px,var(--tag-w),113px);
+ text-wrap:balance;font-size:11.5px;padding:4px 6px;letter-spacing:.005em
+}
+#roam-map-scroll .nt-door.tight .nt-caption{font-size:10.5px;padding:3px 5px}
+#roam-map-scroll .nt-door.current .nt-caption{outline:2px solid #d3aa65;outline-offset:1px}
+#roam-map-scroll .nt-door.nt-up .nt-caption{bottom:calc(100% + 8px + var(--lift,0px))}
+#roam-map-scroll .nt-door.nt-down .nt-caption{top:calc(100% + 8px + var(--lift,0px))}
+#roam-map-scroll .nt-door:is(.nt-left,.nt-right) .nt-caption{top:50%;left:auto;right:calc(100% + 8px);transform:translateY(-50%);max-width:80px}
+#roam-map-scroll .nt-door.nt-right .nt-caption{left:calc(100% + 8px);right:auto}
+.nt-frontages .nt-door.nt-up .nt-charm{bottom:calc(100% + 36px + var(--lift,0px))}
+.nt-frontages .nt-door.nt-down .nt-charm{top:calc(100% + 36px + var(--lift,0px))}
+.nt-frontages .nt-door.nt-up.two-lines .nt-charm{bottom:calc(100% + 50px + var(--lift,0px))}
+.nt-frontages .nt-door.nt-down.two-lines .nt-charm{top:calc(100% + 50px + var(--lift,0px))}
+.nt-frontages .nt-door.tight .nt-charm,.nt-shallow .nt-frontages .nt-charm{display:none}
+@media(max-height:650px){.nt-frontages .nt-door .nt-charm{display:none}}
+[data-sign-side]::after,[data-sign-side]::before{content:"";position:absolute;pointer-events:none}
+[data-sign-side]::after{border:4px solid transparent}
+[data-sign-side="up"]::after{left:calc(50% - 4px - var(--nudge,0px));top:calc(100% - .3px);border-top-color:var(--sign-bg)}
+[data-sign-side="down"]::after{left:calc(50% - 4px - var(--nudge,0px));bottom:calc(100% - .3px);border-bottom-color:var(--sign-bg)}
+[data-sign-side="left"]::after{top:calc(50% - 4px);left:100%;border-left-color:var(--sign-bg)}
+[data-sign-side="right"]::after{top:calc(50% - 4px);right:100%;border-right-color:var(--sign-bg)}
+[data-sign-side]::before{left:calc(50% - .5px - var(--nudge,0px));width:1px;height:var(--lift,0px);background:#53647575}
+[data-sign-side="up"]::before{top:calc(100% + 3px)}
+[data-sign-side="down"]::before{bottom:calc(100% + 3px)}
+#roam-map-scroll .nt-door.attic .nt-caption{max-width:95px}
+#roam-map-scroll .nt-door.current{z-index:6!important}
+#roam-map-scroll .nt-door.current .nt-caption{--sign-bg:#162f4d}
+

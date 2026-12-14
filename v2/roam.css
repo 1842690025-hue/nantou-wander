@@ -1,0 +1,46 @@
+/* Two ways to discover the same little town. */
+.explore-modes{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:0 0 18px}
+.explore-modes button{display:flex;align-items:center;gap:8px;min-height:53px;padding:9px 11px;text-align:left;border:1px solid #9cae90;border-radius:10px;background:#edf0e1;min-width:0}
+.explore-modes button>span:first-child svg{width:22px;height:22px}
+.explore-modes b{display:block;font-size:13px;letter-spacing:.5px}
+.explore-modes small{display:block;font-size:9px;white-space:nowrap;color:#65745b;margin-top:4px}
+.explore-modes .mode-current{border-color:#415e3d;box-shadow:1px 2px 0 #415e3d;background:#eee3b7}
+.explore-modes .mode-roam{background:#deead8}
+.mode-arrow{font-size:16px;margin-left:auto;color:#347d54}
+.roam-dialog{width:100%;height:100dvh;max-width:100%;max-height:100dvh;margin:0;padding:0;border:0;border-radius:0;overflow:hidden;box-shadow:none;background:var(--paper)}
+.roam-dialog[open]{display:flex;flex-direction:column}
+.roam-header{display:flex;align-items:center;gap:11px;padding:20px 19px 14px;flex:none}
+.roam-header .icon-button{width:32px;height:32px}
+.roam-header .icon-button svg{width:16px;height:16px}
+.roam-header h2{font-size:20px;font-weight:400;letter-spacing:1.5px;margin-top:4px}
+.roam-header .eyebrow{font-size:8px;letter-spacing:1.2px;color:var(--muted)}
+.roam-view-badge{margin-left:auto;border:1px solid #a6b59a;padding:5px 7px;border-radius:5px;font-size:10px;background:#e9eedc;white-space:nowrap}
+.roam-status{display:flex;align-items:center;gap:12px;margin:0 19px 14px;padding:11px 13px;border:1px solid #b1c4c1;border-radius:10px;background:#edf3ed;flex:none}
+.roam-status-dot{width:10px;height:10px;flex:none;border:2px solid #fff;background:#4988b8;border-radius:50%;outline:4px solid #4988b820;margin:0 3px}
+.roam-status small{font-size:11px;color:#365b70}.roam-status small span{color:#7a887a;font-size:10px}
+.roam-status p{font-size:14px;margin-top:4px}.roam-north{margin-left:auto;font-size:12px;color:#708169}
+.roam-map-stage{position:relative;flex:1;min-height:0;border-top:1px solid #bcc6ac;border-bottom:1px solid #bcc6ac;overflow:hidden;background:#f4efdf}
+.roam-map-scroll{width:100%;height:100%;overflow:auto;overscroll-behavior:contain;touch-action:pan-x pan-y;cursor:grab;scrollbar-width:none;user-select:none;-webkit-user-select:none;outline-offset:-4px}
+.roam-map-scroll::-webkit-scrollbar{display:none}.roam-map-scroll.is-dragging,.roam-map-scroll.is-dragging button{cursor:grabbing}
+.roam-map-scroll.is-fit{display:flex;align-items:center}.roam-map-scroll.is-fit .map-other-name{display:none}
+.roam-map-scroll .map-world{flex-shrink:0}
+.roam-map-scroll .map-poi{width:clamp(16px,calc(var(--map-zoom) * 13px),36px);height:clamp(16px,calc(var(--map-zoom) * 13px),36px);border-radius:4px}
+.roam-map-scroll .map-poi svg{width:80%;height:80%}
+.roam-map-scroll .map-other-name{font-size:12px}
+.roam-map-hint{position:absolute;left:13px;top:12px;padding:6px 9px;font-size:10px;background:#fffaf0e8;color:#64735b;border:1px solid #bac4a9;border-radius:20px;pointer-events:none;box-shadow:0 1px 4px #495b3520}
+.roam-center{position:absolute;right:13px;bottom:13px;display:flex;align-items:center;gap:7px;border:1px solid #859c98;border-radius:22px;padding:9px 11px;min-height:40px;background:#fffdf3;box-shadow:1px 2px 0 #5d756325;font-size:11px;z-index:6}
+.roam-center svg{width:19px;height:19px}.roam-center.is-following{color:#367fac;background:#f4fbf6;border-color:#7fa6b5}
+.roam-position{position:absolute;z-index:5;transform:translate(-50%,-50%);width:22px;height:22px;pointer-events:none;isolation:isolate}
+.roam-accuracy{position:absolute;inset:-24px;border:1px solid #4c91c23a;background:#78b5dc2b;border-radius:50%;z-index:-1}
+.roam-direction{position:absolute;left:50%;top:-20px;transform:translateX(-50%);border-left:10px solid transparent;border-right:10px solid transparent;border-bottom:24px solid #5b9bc447;z-index:-1}
+.roam-blue-dot{display:block;width:22px;height:22px;border:4px solid #fffaf0;background:#4286bb;border-radius:50%;box-shadow:0 1px 5px #244b6470}
+.roam-position b{position:absolute;left:50%;top:31px;transform:translateX(-50%);padding:5px 9px;background:#fffdf4;border:1px solid #7fa6b5;border-radius:7px;color:#356c95;font-size:11px;white-space:nowrap;box-shadow:1px 2px 0 #48697b20;font-weight:400}
+.roam-footer{flex:none;padding:12px 18px max(16px,env(safe-area-inset-bottom));background:var(--paper)}
+.roam-map-tools{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.roam-map-tools .map-family-legend{display:grid;grid-template-columns:repeat(2,1fr);gap:7px 12px;margin:0;font-size:10px}
+.roam-map-tools .map-zoom-controls{gap:5px}.roam-map-tools .map-zoom-controls button{height:33px;min-width:33px;font-size:18px}.roam-map-tools .map-zoom-controls [data-roam-zoom="fit"]{font-size:11px}.roam-map-tools .map-zoom-controls button:disabled{opacity:.4}
+.roam-nearby-title{font-size:12px;display:flex;align-items:center;gap:8px;margin:15px 0 8px}.roam-nearby-title>span{font-size:9px;color:var(--muted)}
+.roam-nearby{display:grid;grid-template-columns:1fr 1fr;gap:8px}.roam-nearby button{display:flex;align-items:center;gap:6px;text-align:left;padding:9px 8px;min-height:39px;border:1px solid #bac4ab;border-radius:7px;background:#fffaf0;font-size:11px;min-width:0}.roam-nearby svg{width:21px;height:21px;flex:none;color:#718b60}.roam-nearby button>span:last-child{margin-left:auto}
+.roam-demo{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:13px;padding-top:11px;border-top:1px dashed #c0c8b3}.roam-demo b{font-size:11px;font-weight:400}.roam-demo p{font-size:9px;color:var(--muted);margin-top:4px}.roam-demo button{display:flex;align-items:center;gap:6px;font-size:11px;border:1px solid #7e9670;background:#dce8cc;padding:9px 11px;border-radius:7px;min-height:36px;white-space:nowrap}.roam-demo button svg{width:14px;height:14px}
+.roam-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:760px){.town-art{height:96px}.planner-side{padding-top:14px}.explore-modes{margin-bottom:15px}}

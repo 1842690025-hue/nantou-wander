@@ -1,0 +1,376 @@
+/* A quieter phone layout: one primary action, supporting detail on demand. */
+.visually-hidden{position:absolute!important;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+[hidden]{display:none!important}
+.site-header{height:66px;padding:0 22px}
+.brand{font-size:15px;letter-spacing:.7px}.brand small{font-size:6px}
+.planner-side{padding:8px 22px 100px}
+.home-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:10px 0 29px}
+.home-heading h1{font-size:21px;line-height:1.5;letter-spacing:.2px;color:var(--navy);font-weight:700}
+.roam-entry{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--navy);white-space:nowrap;padding:9px 0}
+.roam-entry span{font-size:15px}
+.planner-heading h2{font-size:13px;font-weight:600;letter-spacing:0}
+.multi-badge{border:0;width:auto;padding:0;font-size:10px;color:var(--muted);height:auto}
+.section-intro{margin-top:6px;font-size:10px;line-height:1.6}
+.interest-grid{margin:20px 0 11px;gap:17px 22px}
+.interest-art{height:52px;max-width:60px;margin:0 auto 9px}
+.interest-art .category-logo{width:52px;height:52px}
+.interest-option .interest-card b{font-size:12px;font-weight:500;letter-spacing:0}
+.interest-card{min-height:0;padding:0 0 1px}
+.interest-select{min-height:30px;font-size:10px;gap:6px;margin-top:3px}
+.interest-select input{width:15px;height:15px}
+.selection-line{font-size:10px;margin:0;min-height:23px}
+.time-row{margin:10px 0 0;padding:15px 0;border-top:1px solid var(--line);border-bottom:0}
+.time-label{font-size:12px}.time-options{gap:6px}.time-options button{font-size:11px;min-height:34px;padding:7px 12px}
+.auto-time-row>span:last-child{font-size:11px;color:var(--muted)}
+.departure-field{margin:8px 0 0}.departure-field legend{font-size:12px;margin-bottom:10px}
+.departure-options{gap:8px}.departure-options span{min-height:38px;font-size:11px}
+.departure-caption{font-size:9px;margin-top:8px}
+.end-caption{font-size:9px;line-height:1.6;color:var(--muted);margin:10px 0 21px}
+.browse-button{border:0;border-top:1px solid var(--line);border-radius:0;padding:16px 0;background:transparent;gap:8px;min-height:49px}
+.browse-button .browse-illustration{width:19px;height:23px;color:var(--navy)}
+.browse-button b{flex:1;font-size:11px;font-weight:500}.browse-button #browse-summary{font-size:10px;color:var(--muted)}
+.mobile-action{display:flex;padding:14px 22px max(18px,env(safe-area-inset-bottom));background:var(--paper);border:0}
+.mobile-action .primary-button{width:100%;height:46px;justify-content:center;font-size:12px}
+.eyebrow,.header-note{display:none}
+.plans-view{padding:7px 22px 28px}.page-top{margin-bottom:17px;font-size:10px}
+.plans-heading h1{font-size:21px;line-height:1.4;margin:0;letter-spacing:0}
+.route-departure{padding:0;background:none;border:0;margin:17px 0 21px}
+.route-departure h2{font-size:11px;font-weight:500;margin-bottom:8px}
+.route-origin-options{gap:8px}.route-origin-options button{min-height:35px;background:transparent;font-size:11px}
+.route-origin-note{margin-top:7px;font-size:9px}
+.plan-cards{gap:12px}.plan-card{padding:15px 14px 10px;background:#fbf8f0;border-color:var(--line);border-radius:5px}
+.plan-card-head{align-items:flex-start;gap:10px}.plan-card-head>div{flex:1;min-width:0}
+.plan-card h2{font-size:15px;line-height:1.5}.plan-card-head p{font-size:10px;margin:3px 0 0;line-height:1.6}
+.plan-duration{font-size:14px;white-space:nowrap;line-height:1.6;font-weight:600;color:var(--navy)}
+.plan-metrics{margin:10px 0 0;padding:0;border:0;font-size:10px;gap:12px}
+.plan-stops{font-size:10px;line-height:1.7;margin:9px 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.plan-choose{margin-top:7px;padding:8px 0 3px;font-size:11px;min-height:30px}
+.plan-warning,.plan-similar{font-size:10px;line-height:1.6}
+.comparison-notice{font-size:10px;line-height:1.7;color:var(--muted);margin:0 0 13px}
+.comparison-notice p{margin:0 0 7px}.comparison-notice button{font-size:11px}
+.plan-interest-summary{font-size:10px;line-height:1.7;color:var(--muted);margin:8px 0 0}
+.plan-interest-summary>span{display:block;color:var(--navy)}
+.plan-card.unavailable{background:transparent;padding-block:12px;color:var(--muted)}
+.plan-card.unavailable .plan-card-head{justify-content:space-between;align-items:center}
+.plan-card.unavailable h2{font-size:13px;font-weight:500;color:var(--muted)}
+.plan-card.unavailable .plan-card-head>span,.plan-card.unavailable>p{font-size:10px;line-height:1.6}
+.plan-card.unavailable>p{margin:5px 0 0}
+.page-note{font-size:9px;margin-top:14px}
+.route-view{margin:7px 22px 96px}.preview-heading{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.preview-heading h1{font-size:21px;margin:0;letter-spacing:0}.preview-heading>span{font-size:10px;color:var(--muted)}
+.compact-origin{margin:14px 0 0;padding:0 0 11px;border-bottom:1px solid var(--line)}
+.compact-origin summary{list-style:none;display:flex;align-items:center;justify-content:space-between;font-size:11px;cursor:pointer}
+.compact-origin summary::-webkit-details-marker{display:none}
+.compact-origin summary>span:first-child{display:flex;align-items:center;gap:5px}.compact-origin summary svg{height:13px;width:13px}
+.change-origin-label{font-size:10px;color:var(--muted)}.compact-origin[open] .route-origin-options{margin-top:12px}
+.preview-stats{padding:17px 0;margin:0 0 13px;background:none;border:0;border-radius:0;align-items:center}
+.preview-stats b{font-size:21px;font-weight:650}.preview-stats span{font-size:9px;margin-top:3px}.preview-stats>small{font-size:10px}
+.preview-list-heading{margin:9px 0 5px}.preview-list-heading h2{font-size:12px;font-weight:600}.preview-list-heading button{font-size:10px}
+.preview-stop{padding:0;border:0;background:none}.preview-stop-content{border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;padding:12px 0;gap:10px}
+.preview-number{width:22px;height:22px;font-size:11px;flex:none;margin-top:2px}
+.stop-name{font-size:13px;line-height:1.6;font-weight:600}.stop-meta{font-size:10px;line-height:1.6;margin-top:3px}
+.preview-stop-main>p{font-size:10px;line-height:1.6;margin:5px 0 3px}.leg-note{font-size:9px;padding:11px 0 0}
+.preview-stop-art,.preview-stop-art img{width:44px;height:54px;flex:none}
+.stop-options{margin-top:4px}.stop-options summary{font-size:10px;line-height:1.7;color:var(--muted);width:max-content;cursor:pointer}
+.preview-stop-actions{margin-top:5px;gap:17px}.preview-stop-actions button{font-size:10px}
+.preview-end{font-size:11px;margin-top:18px;border:0}.preview-end span{font-size:9px}
+.route-bottom{padding:13px 22px max(17px,env(safe-area-inset-bottom));border:0;background:var(--paper)}
+.route-bottom .primary-button{width:100%;min-height:46px;font-size:12px}
+.sheet-top{padding:20px 22px 10px}.sheet-top h2{font-size:18px}.sheet-intro{font-size:10px}.sheet-intro .demo-pill{display:none}
+.search-field{margin-top:12px;margin-bottom:10px}.search-field input{font-size:12px}
+.shop-filters{padding-bottom:9px}.shop-filters .filter-chip{font-size:10px;padding:5px 9px;min-height:30px}
+.shop-subfilters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:12px}.shop-subfilters .subfilter{white-space:nowrap;flex:none;font-size:10px}
+.store-source{display:none}.store-source.pending{display:block}.shop-info h3{font-size:13px}.shop-meta{font-size:10px}
+.detail-body{padding-top:15px}.detail-body h2{font-size:19px}.detail-map-link{font-size:11px;margin-top:12px;padding-bottom:13px}
+.place-extra{margin:15px 0 19px}.place-extra summary{font-size:11px;padding:4px 0;cursor:pointer;color:var(--navy)}
+.place-facts{margin-top:10px}.detail-body .demo-note{font-size:9px;line-height:1.6}
+.detail-body>.primary-button{width:100%;min-height:43px}
+.roam-header{padding:18px 19px 10px;gap:11px}.roam-header h2{font-size:18px}.map-topline{padding-bottom:10px}
+.map-tools{display:flex;position:relative;z-index:12;align-items:center;gap:8px;padding:0 19px 9px;flex:none}
+.map-tools>button,.map-tools>details>summary{display:flex;align-items:center;justify-content:center;min-height:30px;font-size:10px;border:1px solid var(--line);border-radius:4px;background:#fbf8f0;padding:5px 12px;color:var(--ink);cursor:pointer;list-style:none}
+.map-tools>details>summary::-webkit-details-marker{display:none}
+.map-tools>.map-legend-menu{margin-left:auto}.map-tools>details[open]>summary{border-color:#8193a0;background:#e8eceb}
+.map-menu-panel{position:absolute;top:35px;right:19px;z-index:20;width:184px;padding:8px;background:var(--paper);border:1px solid var(--line);border-radius:5px;box-shadow:0 5px 15px #24374715}
+.map-menu-panel>button{display:flex;align-items:center;gap:6px;text-align:left;width:100%;padding:10px 7px;font-size:11px;color:var(--ink)}
+.map-menu-panel .category-logo{width:16px;height:16px}.roam-dialog .map-menu-panel .map-family-legend{padding:7px 4px;grid-template-columns:repeat(2,1fr);gap:12px 9px;font-size:9px}
+.map-survey-note{padding-bottom:8px;font-size:8px}.roam-nearby-title{font-size:11px}.roam-nearby-title>span{display:none}
+.roam-footer{padding-top:13px}.roam-demo{margin-top:10px;padding-top:9px}.roam-demo>span{font-size:9px;color:var(--muted)}
+.roam-demo button{font-size:10px;border:0;background:none;padding:5px 0;color:var(--navy)}
+@media(max-width:370px){.home-heading h1{font-size:19px}.planner-side{padding-left:19px;padding-right:19px}.interest-grid{column-gap:16px}.home-heading{gap:8px}.roam-entry{font-size:10px}.plan-duration{font-size:13px}.map-tools{gap:6px}.map-tools>button,.map-tools>details>summary{padding-inline:10px}}
+
+/* A temporary, single-destination walk to a washroom. */
+.map-direct-destination{position:absolute;z-index:6;transform:translate(-50%,-50%);width:32px;height:32px;display:grid;place-items:center;background:var(--paper);border:2px solid var(--navy);border-radius:50%;box-shadow:0 2px 5px #24374720}
+.map-direct-destination .category-logo{width:22px;height:22px}
+.map-direct-destination>span{position:absolute;left:38px;top:3px;white-space:nowrap;background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:4px 7px;font-size:10px;color:var(--navy)}
+.direct-panel{flex:none;padding:15px 21px max(16px,env(safe-area-inset-bottom));background:var(--paper)}
+.direct-destination-info{display:flex;align-items:center;justify-content:space-between;gap:15px}
+.direct-panel h3{font-size:15px;line-height:1.6;font-weight:600;color:var(--navy)}
+.direct-panel .next-label{color:var(--muted);margin:0 0 4px}
+.direct-distance{display:flex;gap:13px;align-items:baseline;margin:8px 0 0;color:var(--muted);font-size:11px}
+.direct-distance b{font-size:18px;color:var(--navy);font-weight:600}
+.direct-photo{width:65px;flex:none;padding:0;color:var(--navy);font-size:9px;text-align:center}
+.direct-photo img{display:block;width:65px;height:49px;object-fit:cover;border-radius:3px;margin-bottom:5px}
+.direct-actions{display:flex;align-items:center;gap:19px;margin-top:15px}
+.direct-actions .primary-button{flex:1;min-height:40px;font-size:11px;justify-content:center}
+.direct-actions .text-button{font-size:11px;padding:10px 0;color:var(--navy)}
+.direct-panel .journey-note{color:var(--muted);border-color:var(--line)}
+.direct-panel .journey-note button{color:var(--navy)}
+
+.merchant-content{margin:16px 0;padding-top:12px;border-top:1px solid var(--line)}
+.merchant-content-heading{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px}
+.merchant-content-heading h3{margin:0;font-size:13px;font-weight:650;color:var(--navy)}
+.detail-body .merchant-updated{font-size:9px;color:#567a63;margin:0}
+.detail-body .merchant-activity-empty{margin:5px 0 0;font-size:11px;color:var(--muted)}
+.visitor-activity{margin-top:10px;padding:14px 15px;border:1px solid #c5ceb8;border-radius:6px;background:#edf0e4}
+.visitor-activity>span{display:inline-block;color:#496c52;font-size:9px;margin-bottom:7px}
+.visitor-activity h4{margin:0;font-size:14px;color:var(--navy);font-weight:600;line-height:1.6}
+.detail-body .visitor-activity p{font-size:11px;line-height:1.8;color:var(--navy);white-space:pre-wrap;margin-top:6px}
+.visitor-activity small{display:block;font-size:9px;color:var(--muted);margin-top:10px}
+
+/* Keep controls clear of the streets and leave the active map visible below sheets. */
+.roam-dialog[open]{overflow-y:auto;overscroll-behavior:contain}
+.roam-map-stage{min-height:132px}
+.roam-header .icon-button{width:44px;height:44px;flex:none}
+.map-topline,.map-survey-note{font-size:11px}
+.map-tools>button,.map-tools>details>summary{min-height:44px;font-size:12px;white-space:nowrap}
+.map-menu-panel{top:calc(100% - 4px);width:min(210px,calc(100% - 38px));max-height:36dvh;overflow:auto;overscroll-behavior:contain}
+.map-menu-panel>button{min-height:44px;font-size:13px}
+.roam-dialog .map-menu-panel .map-family-legend{font-size:11px}
+.map-camera-tools{display:flex;align-items:center;justify-content:space-between;gap:8px;flex:none;padding:3px 16px;border-bottom:1px solid var(--line);background:var(--paper)}
+.map-camera-tools .floating-zoom{position:static;flex-direction:row;box-shadow:none}
+.map-camera-tools .floating-zoom button{width:44px;height:44px}
+.map-camera-tools .floating-zoom button+button{border-top:0;border-left:1px solid var(--line)}
+.map-camera-tools .floating-zoom [data-roam-zoom="fit"]{font-size:12px}
+.map-camera-tools .roam-center{position:static;min-height:44px;font-size:12px;white-space:nowrap}
+.roam-center.is-following{background:#e5eef2;color:var(--navy);border-color:#3a7891}
+.roam-map-scroll .map-poi.is-map-focused,.roam-map-scroll .map-stop.is-map-focused,.map-direct-destination.is-map-focused{z-index:6;outline:2px solid var(--navy);outline-offset:2px}
+.roam-map-scroll.is-survey-detail .map-place-name.is-map-focused{z-index:7;outline:1px solid var(--navy)}
+.roam-map-scroll.is-survey-detail .survey-place-name{font-size:11px}
+.roam-position b{font-size:11px}
+.roam-nearby-title{font-size:13px}
+.roam-nearby button{min-height:44px;font-size:12px;overflow-wrap:anywhere}
+.journey-toggle,.next-actions button,.journey-list-tools button,.journey-row button,.direct-actions button,.roam-demo button,.journey-note button{min-height:44px;font-size:12px}
+.journey-toggle{background:var(--paper);padding-top:14px;padding-bottom:8px}
+.journey-panel .next-stop small,.journey-row small,.journey-note,.roam-demo>span{font-size:11px}
+.journey-row>div button{min-width:44px}
+.direct-panel .next-label,.direct-photo{font-size:11px}
+body:has(#roam-dialog[open]) :is(#detail-dialog,#shop-dialog,#utility-dialog)::backdrop{backdrop-filter:none;background:#19232b33}
+body:has(#roam-dialog[open]) #detail-dialog{
+ position:fixed;inset:auto 0 0;
+ margin:0 auto;width:min(480px,100%);max-width:100%;max-height:min(64dvh,540px);
+ border-radius:14px 14px 0 0;overscroll-behavior:contain;
+}
+body:has(#roam-dialog[open]) #detail-dialog .detail-photo-open img{height:min(30dvh,240px)}
+body:has(#roam-dialog[open]) :is(#shop-dialog,#utility-dialog){max-height:76dvh}
+.detail-sheet-toolbar{position:sticky;top:0;height:0;display:flex;justify-content:flex-end;padding-inline:10px;z-index:6}
+.detail-sheet-toolbar .icon-button{width:44px;height:44px;margin-top:8px;flex:none}
+.detail-photo-nav button{width:44px;min-height:44px}
+.detail-photo-nav,.detail-photo-open>span{font-size:11px}
+
+/* Use the available device pixels for the visitor interface and its touch targets. */
+@media(max-width:480px){
+ .site-header{height:60px;margin-inline:0;padding-inline:16px}
+ .brand,.roam-entry{min-height:44px}
+ .roam-entry{font-size:13px}
+ .planner-side{padding-inline:16px}
+ .home-heading{margin-bottom:18px}
+ .planner-heading h2,.time-label,.departure-field legend,.browse-button b{font-size:14px}
+ .section-intro,.time-row>span:last-child,.departure-caption,.end-caption,.selection-line,.browse-button #browse-summary{font-size:12px}
+ #clear-selection{min-width:44px;min-height:44px;font-size:13px}
+ .interest-grid{margin-top:15px;row-gap:10px}
+ .interest-option .interest-card b{font-size:14px}
+ .interest-select{min-height:44px;font-size:13px;margin-top:0}
+ .interest-select input{width:18px;height:18px}
+ .departure-options span,.route-origin-options button{min-height:44px;font-size:13px}
+ .mobile-action,.route-bottom{padding:10px 16px max(12px,env(safe-area-inset-bottom))}
+ .mobile-action .primary-button,.route-bottom .primary-button{min-height:48px;font-size:14px}
+ .plans-view{padding-inline:16px}
+ .route-view{margin-inline:16px}
+ .page-top,.plan-card-head p,.plan-metrics,.plan-interest-summary,.plan-stops,.plan-warning,.plan-similar,.page-note,.route-origin-note,.preview-stats span,.preview-stats>small,.stop-meta,.preview-stop-main>p,.leg-note,.preview-end span{font-size:12px}
+ .plan-card h2,.stop-name{font-size:15px}
+ .page-top button,.plan-choose,.compact-origin summary,.preview-list-heading button,.stop-options summary,.preview-stop-actions button{min-height:44px;font-size:13px}
+ .stop-options summary{display:list-item;padding-block:11px}
+ .plan-choose,.page-top button,.preview-list-heading button,.preview-stop-actions button{padding-block:10px}
+ .preview-stop-actions{flex-wrap:wrap;gap:4px 13px}
+ .plans-heading h1,.preview-heading h1{font-size:21px}
+ .sheet-top{padding-inline:16px}
+ .sheet-top .icon-button,.photo-dialog header .icon-button{width:44px;height:44px;flex:none}
+ .sheet-intro,.shop-meta,.sheet-bottom>span{font-size:12px}
+ .search-field input{min-height:36px;font-size:16px}
+ .shop-filters .filter-chip,.shop-subfilters .subfilter,.utility-filters .subfilter{min-height:44px;font-size:12px}
+ .shop-list{padding-inline:16px}
+ .shop-card{grid-template-columns:48px minmax(0,1fr) 44px;gap:8px}
+ .shop-picture{width:48px;min-height:44px}
+ .shop-info h3,.utility-name{font-size:14px}
+ .must-button,.utility-add,.sheet-bottom .compact{min-width:44px;min-height:44px;font-size:12px}
+ .detail-body .primary-button,.detail-map-link,.place-extra summary{min-height:44px;font-size:13px}
+ .place-extra summary{padding-block:12px}
+ .place-facts>div,.place-facts small,.utility-intro,.utility-card p,.utility-card small{font-size:12px}
+ .detail-body .demo-note,.utility-intro small{font-size:11px}
+ .detail-dialog{width:calc(100% - 20px)}
+ .roam-header{padding:8px 16px 4px}
+ .roam-header h2{font-size:19px}
+ .map-departure-label{font-size:11px;overflow-wrap:anywhere}
+ .map-tools{gap:6px;padding:0 16px 5px}
+ .map-tools>button,.map-tools>details>summary{padding-inline:8px}
+ .map-topline,.map-survey-note{padding-inline:16px;padding-bottom:6px}
+ .roam-footer,.direct-panel{padding:8px 16px max(10px,env(safe-area-inset-bottom))}
+ .roam-nearby-title{margin:2px 0 6px}
+ .roam-demo,.journey-note{margin-top:4px;padding-top:2px}
+ .direct-actions{margin-top:8px}
+ .sheet-bottom{gap:8px;padding-inline:16px}
+ .delete-saved{min-height:44px}
+}
+@media(max-width:350px),(max-height:650px){
+ .next-art{width:42px;height:44px}
+ .roam-dialog .journey-panel{max-height:42dvh}
+ .roam-dialog .journey-panel.expanded{max-height:50dvh}
+ .roam-dialog .journey-row>div{gap:2px}
+ .roam-header h2{letter-spacing:0}
+}
+
+.shop-card-with-actions{grid-template-columns:57px minmax(0,1fr);row-gap:8px}
+.shop-card-with-actions>.shop-picture{width:100%;height:56px}
+.shop-route-actions{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.shop-route-actions>button{
+ display:flex;align-items:center;justify-content:center;gap:4px;min-width:0;min-height:44px;
+ padding:7px 8px;border:1px solid var(--line);border-radius:5px;font-size:13px;line-height:1.35;text-align:center;
+}
+.shop-route-actions .shop-add-route{color:var(--navy);background:#f9f7ef}
+.shop-route-actions .shop-add-route[aria-pressed="true"]{color:#387054;border-color:#adbdac;background:#eef0e6}
+.shop-route-actions .shop-go-first{color:#fffdf6;background:var(--navy);border-color:var(--navy)}
+.shop-route-actions>button:not(:disabled):hover{filter:brightness(.95)}
+.shop-route-actions>button:disabled{opacity:.62;cursor:default}
+.detail-route-actions{margin-top:18px}
+@media(max-width:480px){
+ .shop-card-with-actions{grid-template-columns:48px minmax(0,1fr)}
+ .shop-card-with-actions>.shop-picture{height:51px}
+}
+
+.next-stop .next-landmark-hint{
+ margin:7px 0 0;padding-left:8px;border-left:2px solid #8b9a83;
+ color:var(--navy);font-size:12px;line-height:1.55;overflow-wrap:anywhere;
+}
+.preview-page-actions{display:flex;align-items:center;gap:14px}
+.preview-page-actions>button,.journey-list-tools>button{white-space:nowrap}
+.journey-list-tools{flex-wrap:wrap;column-gap:10px}
+
+.route-card-dialog{
+ width:min(450px,calc(100% - 24px));max-height:90dvh;
+ background:var(--paper);overflow:hidden;
+}
+.route-card-dialog[open]{display:flex;flex-direction:column}
+.route-card-dialog .sheet-top{flex:none;align-items:center;padding:10px 16px 8px}
+.route-card-dialog .sheet-top .icon-button{width:44px;height:44px;flex:none}
+.route-card-preview{
+ min-height:0;overflow:auto;overscroll-behavior:contain;padding:0 16px 12px;
+}
+.route-card-preview img{
+ display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:5px;
+}
+.route-card-preview p{margin:10px 0;font-size:13px;line-height:1.5;color:var(--muted)}
+.route-card-preview p:empty{display:none}
+.route-card-actions{
+ display:flex;flex:none;gap:10px;padding:12px 16px max(14px,env(safe-area-inset-bottom));
+ border-top:1px solid var(--line);
+}
+.route-card-actions :is(button,a){
+ flex:1;display:flex;align-items:center;justify-content:center;
+ min-height:46px;padding:8px 12px;font-size:13px;text-decoration:none;
+}
+@media(max-width:480px){
+ .route-card-dialog{width:100%}
+}
+
+/* The single walk preview keeps the estimate and the exit in view. */
+.roam-preview .compact-origin{margin-top:7px;padding-bottom:6px}
+.roam-preview .preview-list-heading{margin:6px 0 0}
+.roam-preview .preview-stops{margin-top:0}
+.roam-preview .preview-stop-content{padding:9px 0 6px}
+.roam-preview .preview-end{margin-top:8px;padding:10px 0}
+
+/* Keep the same control in the upper right as the map expands beneath it. */
+.roam-header{padding-top:max(8px,env(safe-area-inset-top));padding-right:max(16px,env(safe-area-inset-right))}
+.roam-header>div{min-width:0}
+#map-panorama{
+ display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:none;
+ margin-left:auto;min-height:44px;padding:0 12px;border-radius:5px;
+ font-size:13px;font-weight:600;color:var(--navy);white-space:nowrap;
+ border:1px solid var(--line);background:#fffaf1
+}
+#map-panorama[aria-pressed=false] .collapse-map,
+#map-panorama[aria-pressed=true] .expand-map{display:none}
+#map-panorama[aria-pressed=true]{
+ color:#fffaf1;background:var(--navy);border-color:var(--navy);
+ box-shadow:0 2px 7px #182d4224
+}
+#map-panorama:active{opacity:.82}
+#roam-dialog.is-panorama{overflow:hidden;--panorama-bottom:max(16px,env(safe-area-inset-bottom))}
+#roam-dialog.is-panorama>:not(.roam-header,.roam-map-stage,.map-camera-tools,.roam-sr,.roam-footer,.journey-panel,.direct-panel),
+#roam-dialog.is-panorama :is(.roam-footer,.journey-panel,.direct-panel)>:not(.roam-demo,.journey-note),
+#roam-dialog.is-panorama :is(.roam-demo,.journey-note)>:not([data-roam-action="walk"]),
+#roam-dialog.is-panorama .roam-header>:not(#map-panorama),
+#roam-dialog.is-panorama .map-camera-tools .roam-center{display:none}
+/* Expose only the existing walk button, including its end-of-route state. */
+#roam-dialog.is-panorama :is(.roam-footer,.journey-panel,.direct-panel,.roam-demo,.journey-note){display:contents}
+#roam-dialog.is-panorama [data-roam-action="walk"]{
+ position:absolute;z-index:10;left:max(16px,env(safe-area-inset-left));bottom:var(--panorama-bottom);
+ display:flex;align-items:center;justify-content:center;min-height:46px;min-width:112px;padding:0 13px;
+ font-size:13px;font-weight:600;letter-spacing:.3px;white-space:nowrap;touch-action:manipulation;
+ color:#fffaf1;background:var(--navy);border:1px solid var(--navy);border-radius:6px;
+ box-shadow:0 2px 7px #182d4224
+}
+#roam-dialog.is-panorama [data-roam-action="walk"]:active{opacity:.82}
+#roam-dialog.is-panorama [data-roam-action="walk"]:disabled{opacity:1;color:var(--muted);background:var(--paper);border-color:var(--line)}
+#roam-dialog.is-panorama .roam-header{position:absolute;top:0;right:0;z-index:10;pointer-events:none}
+#roam-dialog.is-panorama #map-panorama{pointer-events:auto}
+#roam-dialog.is-panorama .map-camera-tools{
+ position:absolute;z-index:10;right:max(16px,env(safe-area-inset-right));
+ bottom:var(--panorama-bottom);padding:0;border:0;background:none
+}
+#roam-dialog.is-panorama .floating-zoom{border-radius:6px;box-shadow:0 2px 7px #182d4224}
+#roam-dialog.is-panorama .floating-zoom button{color:var(--navy)}
+#roam-dialog.is-panorama .floating-zoom button:disabled{opacity:.42}
+#roam-dialog.is-panorama .roam-map-stage{border:0;min-height:0;background-image:var(--grain)}
+#roam-dialog.is-panorama .roam-map-scroll:not(.is-fit){display:flex;align-items:flex-start}
+#roam-dialog.is-panorama .roam-map-scroll:not(.is-fit) .map-world{margin-block:auto}
+#roam-map-scroll{overflow-anchor:none}
+.panorama-overview{mask-image:linear-gradient(transparent,#000 2%,#000 99%,transparent)}
+.panorama-overview :is(.survey-road path,.survey-road-curb path,.map-route-line,.map-route-halo){vector-effect:non-scaling-stroke}
+.panorama-overview .survey-road path{stroke-width:calc(30 * var(--map-unit))}
+.panorama-overview .survey-road-curb path{stroke-width:calc(33 * var(--map-unit))}
+.panorama-overview .survey-road path:nth-child(n+3){stroke-width:calc(18 * var(--map-unit))}
+.panorama-overview .survey-road-curb path:nth-child(n+3){stroke-width:calc(21 * var(--map-unit))}
+.panorama-overview .survey-road path:last-child{stroke-width:calc(12 * var(--map-unit))}
+.panorama-overview .survey-road-curb path:last-child{stroke-width:calc(15 * var(--map-unit))}
+.panorama-overview .map-route-line{stroke-width:calc(5.5 * var(--map-unit))}
+.panorama-overview .map-route-halo{stroke-width:calc(10 * var(--map-unit))}
+
+/* One adjustable count per itinerary, alongside its own preview link. */
+.plan-card-head>div{display:flex;align-items:baseline;gap:7px}
+.plan-card-head .adjusted-plan{white-space:nowrap;font-size:11px;color:var(--muted)}
+.plan-controls{display:flex;justify-content:space-between;align-items:center;gap:6px;border-top:1px dashed var(--line);padding-top:7px}
+.plan-controls .plan-choose{width:auto;flex:1;justify-content:flex-end;gap:9px;border:0;margin:0;min-height:44px;font-weight:600}
+.plan-count{display:flex;align-items:center;gap:2px}
+.plan-count button{
+ width:44px;height:44px;display:grid;place-items:center;padding:0;
+ font:500 19px/1 system-ui,sans-serif;color:var(--navy);border:1px solid #d2cfbf;
+ border-radius:6px;background:#fffdf7;touch-action:manipulation
+}
+.plan-count button:disabled{background:#efede4;border-color:#e3dfd3;color:#aba99f;cursor:default}
+.plan-count button:enabled:active{color:#fffbef;background:var(--navy)}
+.plan-count output{min-width:60px;padding:0 3px;color:var(--navy);text-align:center;font-size:13px;font-variant-numeric:tabular-nums;font-weight:600}
+.plan-card .plan-metrics{margin-top:5px}
+.plan-card .plan-stops{margin:5px 0 9px;white-space:nowrap;display:block;text-overflow:ellipsis}
+@media(max-width:350px){.plan-count output{min-width:51px}.plan-card-head .adjusted-plan{display:none}.plan-controls .plan-choose{gap:5px}}
+/* Keep the simulated position visible when it reaches the ends of a street. */
+#roam-position{z-index:10}
+#roam-position .roam-direction{transform-origin:50% 31px}
+#roam-position.at-edge b{top:auto;bottom:32px}
+#roam-position.at-east b{transform:translateX(-86%)}
+#roam-position.at-west b{transform:translateX(-14%)}
+.journey-note button:disabled{opacity:.6;cursor:default}
+.plan-cards,.plan-card{min-width:0}
+/* Keep count controls clear while the confirmation is visible. */
+body:has(#plans-view:not([hidden])) #toast{top:max(8px,env(safe-area-inset-top));bottom:auto;padding:9px 15px}
+#plans-view .page-top>span{font-size:11px;line-height:1.5;text-align:right;max-width:67%}

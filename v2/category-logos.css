@@ -1,0 +1,19 @@
+/* Preserve the supplied square artwork, its texture and original category colors. */
+:root{--food:#fff000;--retail:#005331;--craft:#fccf5a;--fashion:#e05d9d;--hotel:#0098b3;--history:#496626;--art:#e8295b;--service:#ff5946}
+.category-logo{display:block;object-fit:contain;aspect-ratio:1;flex:none;pointer-events:none}
+.interest-art .category-logo{width:49px;height:49px;margin-inline:auto}
+.brand #brand-icon .category-logo{width:25px;height:25px}
+.plan-art .category-logo,.next-art .category-logo{width:100%;height:100%}
+.filter-chip:has(.category-logo){display:inline-flex;align-items:center;gap:5px}
+.filter-chip .category-logo{width:17px;height:17px}
+.detail-kicker .detail-category{display:inline-flex;align-items:center;gap:6px;background:none;padding:0}
+.detail-category .category-logo{width:18px;height:18px}
+.utility-heading{display:flex;align-items:center;gap:9px}
+.utility-heading .category-logo{width:27px;height:27px}
+.map-shortcuts button:has(.category-logo){display:inline-flex;align-items:center;gap:4px}
+.map-shortcuts .category-logo{width:13px;height:13px}
+.map-family-legend .category-logo{width:14px;height:14px}
+.map-poi .category-logo{width:100%;height:100%;object-fit:contain}
+.roam-map-scroll:not(.is-survey-detail) .survey-poi .category-logo{visibility:hidden}
+.roam-map-scroll.is-survey-detail .survey-poi{width:28px;height:28px;border:0;border-radius:0;background:transparent!important;opacity:1}
+.roam-nearby .category-logo{width:21px;height:21px}

@@ -1,0 +1,5 @@
+Nantou Hand is a renamed subset of Yozai Medium v0.868 for this prototype.
+Upstream: https://github.com/lxgw/yozai-font
+Copyright 2020, 2024 LXGW; Copyright 2021 Y.Oz.
+Licensed under SIL Open Font License 1.1. See OFL-Yozai.txt.
+The changes only subset the character set and rename the font; glyph outlines are unchanged.

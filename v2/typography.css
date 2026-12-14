@@ -1,0 +1,62 @@
+/* A compact, friendly handwritten type scale for the phone prototype. */
+@font-face {
+  font-family: "Nantou Hand";
+  src: url("assets/nantou-hand.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+body {
+  font-family: "Nantou Hand", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  font-synthesis: none;
+  letter-spacing: .25px;
+}
+h1, h2, h3, b, strong, .brand, .eyebrow, .primary-button,
+.interest-card b, .shop-info h3, .browse-button b, .origin-line,
+.mobile-action > div > span, .stop-number, .route-stat b {
+  font-weight: 400;
+}
+.brand { font-size: 19px; letter-spacing: 2px; }
+.brand small { font-family: "Nantou Hand", sans-serif; font-size: 8px; letter-spacing: 1.4px; }
+.saved-link, .time-label, .time-options button, .filter-chip,
+.back-button, .route-toolbar .text-button { font-size: 13px; }
+.story-copy h1 { font-size: 20px; letter-spacing: .7px; line-height: 1.65; }
+.planner-heading h2 { font-size: 19px; letter-spacing: .8px; }
+.section-intro { font-size: 13px; line-height: 1.8; }
+.interest-card b { font-size: 14px; letter-spacing: 1px; }
+.interest-card small, .category-legend, .selection-line, .text-button { font-size: 12px; }
+.multi-badge { font-size: 12px; }
+.browse-button b { font-size: 13px; }
+.browse-button small, .browse-cta { font-size: 12px; }
+.primary-button, .mobile-action .primary-button, .primary-button.compact,
+.sheet-bottom .compact, .route-bottom .primary-button { font-size: 14px; letter-spacing: .6px; }
+.mobile-action > div > span { font-size: 13px; }
+.mobile-action small { font-size: 12px; }
+.sheet-top h2 { font-size: 21px; letter-spacing: .8px; }
+.sheet-intro { font-size: 12px; }
+.shop-info h3, .stop-title h3 { font-size: 14px; line-height: 1.6; }
+.shop-meta, .shop-tags .tag-pill, .tag-pill, .must-button { font-size: 12px; }
+.detail-body h2 { font-size: 21px; }
+.detail-body p { font-size: 14px; }
+.detail-body .detail-feature { font-size: 13px; }
+.route-cover h1 { font-size: 22px; letter-spacing: 1px; line-height: 1.6; }
+.route-cover > p { font-size: 13px; line-height: 1.9; }
+.route-stat b { font-size: 21px; }
+.route-stat b small { font-size: 12px; }
+.route-stat > span { font-size: 12px; }
+.origin-line { font-size: 13px; }
+.stop-reason { font-size: 13px; line-height: 1.9; }
+.stop-actions button, .stop-foot, .walk-leg, .route-end,
+.route-bottom p, .route-notice, .route-footnote { font-size: 12px; }
+.saved-list-item h3 { font-size: 18px; }
+.empty-state h3 { font-size: 19px; }
+@media (max-width:760px) {
+  .story-copy h1 { font-size: 20px; margin-bottom: 10px; }
+  .planner-heading h2 { font-size: 19px; }
+  .interest-card b { font-size: 14px; }
+  .route-cover h1 { font-size: 22px; }
+  .story-side { padding-top: 17px; }
+  .planner-side { padding-top: 21px; }
+}

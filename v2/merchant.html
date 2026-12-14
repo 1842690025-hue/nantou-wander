@@ -1,0 +1,49 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f6f2e9"><title>南头漫游 · 商家入口</title><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="merchant.css?v=20261213-preview"></head><body>
+<div class="merchant-phone">
+<header class="merchant-header"><div><span class="brand-mark">南头古城</span><small>NAN TOU CITY · 商家端</small></div><a id="visitor-link" href="index.html" target="_blank" rel="noopener">游客地图 ↗</a></header>
+<main>
+<section id="merchant-login" aria-labelledby="login-title">
+<div class="login-emblem" aria-hidden="true"><svg viewBox="0 0 72 72"><path d="M14 31h44v29H14Z M10 31l10-14h32l10 14 M28 60V44q8-12 16 0v16 M22 22h28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M36 7v6M9 14l5 5M63 14l-5 5" fill="none" stroke="#b3974f" stroke-width="2"/></svg></div>
+<div class="merchant-intro"><span class="small-label">属于你的小店工作台</span><h1 id="login-title">欢迎回来，小店主。</h1><p>登录后，管理自己的店铺图片、活动和商品类别。</p></div>
+<form id="merchant-login-form">
+<label class="field-label" for="merchant-username">商家账号</label><input id="merchant-username" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="80" placeholder="请输入分配给你的账号" required>
+<label class="field-label" for="merchant-password">登录密码</label><div class="login-password"><input id="merchant-password" name="password" type="password" autocomplete="current-password" maxlength="128" placeholder="请输入密码" required><button id="toggle-password" type="button" aria-label="显示密码" aria-pressed="false">显示</button></div>
+<p id="login-error" class="merchant-error" role="alert" hidden></p><button id="merchant-login-submit" type="submit" class="save-button" disabled>正在加载登录页…</button>
+</form><p class="account-help">账号由平台分配，并固定绑定一家店铺。<br>需要开通账号或重置密码，请联系运营方。</p>
+<p class="login-prototype-note">本地原型 · 请使用提供的试用账号<br>刷新页面后需重新登录，已保存资料会保留。</p></section>
+<section id="merchant-editor" hidden>
+<div class="editor-heading"><span class="owner-label">我的店铺</span><button id="merchant-logout" class="back-link">退出登录</button><span class="prototype-badge">原型演示</span></div>
+<div id="merchant-shop-heading" class="merchant-shop-heading"></div>
+<p id="merchant-save-state" class="save-state" role="status">尚未更新</p>
+<div id="merchant-conflict" class="inline-notice" hidden>这家店已在另一页面更新。<button id="reload-merchant">重新载入最新资料</button></div>
+<div class="merchant-tabs" role="tablist" aria-label="编辑内容"><button role="tab" aria-selected="true" id="tab-photos" aria-controls="panel-photos" data-merchant-tab="photos">店铺图片</button><button role="tab" aria-selected="false" id="tab-activities" aria-controls="panel-activities" data-merchant-tab="activities" tabindex="-1">活动</button><button role="tab" aria-selected="false" id="tab-categories" aria-controls="panel-categories" data-merchant-tab="categories" tabindex="-1">商品类别</button></div>
+<section id="panel-photos" class="editor-panel" role="tabpanel" aria-labelledby="tab-photos"><div class="panel-heading"><h2>把小店的样子分享出来</h2><span id="upload-count">0 / 6</span></div><p class="panel-intro">可以上传门头、店内或商品照片，选一张作为封面。</p><div id="merchant-photos" class="merchant-photo-grid"></div><label class="upload-button" for="merchant-upload"><span>＋</span><b>上传店铺图片</b><small>JPG、PNG、WebP · 每张不超过 10 MB</small><input id="merchant-upload" type="file" accept="image/jpeg,image/png,image/webp" multiple></label><p class="field-note">原有调研照片会保留；新照片保存后出现在游客端。</p></section>
+<section id="panel-activities" class="editor-panel" role="tabpanel" aria-labelledby="tab-activities" hidden><div class="panel-heading"><h2>店里最近有什么新鲜事？</h2><span id="activity-count">0 / 3</span></div><p class="panel-intro">发布优惠、上新或体验活动。过期活动自动停止展示。</p><div id="merchant-activities"></div><button id="add-activity" class="outline-button">＋ 添加活动</button></section>
+<section id="panel-categories" class="editor-panel" role="tabpanel" aria-labelledby="tab-categories" hidden><div class="panel-heading"><h2>让游客按喜好找到你</h2><span id="tag-count">0 / 8</span></div><p class="panel-intro">选择店内商品或体验类别，可多选，也可以自己补充。</p><div id="merchant-tags" class="merchant-tags"></div><label class="field-label" for="custom-tag">补充一个类别</label><div class="custom-tag-row"><input id="custom-tag" maxlength="16" placeholder="例如：手冲咖啡、银饰" autocomplete="off"><button id="add-tag" class="outline-button">添加</button></div><p class="field-note">至少选择 1 类，最多 8 类；保存后同步到店铺详情和搜索筛选。</p></section>
+<p id="merchant-error" class="merchant-error" role="alert" hidden></p>
+</section>
+</main>
+<footer id="merchant-save-bar" hidden>
+  <div>
+    <span id="save-caption">保存后，游客地图立即更新</span>
+    <div class="merchant-save-actions">
+      <button id="merchant-preview" type="button" class="outline-button" aria-haspopup="dialog" aria-controls="merchant-preview-dialog">发布前预览</button>
+      <button id="merchant-save" type="button" class="save-button">保存并更新</button>
+    </div>
+  </div>
+</footer>
+<div id="merchant-message" class="merchant-message" role="status" hidden></div>
+<dialog id="merchant-preview-dialog" aria-labelledby="merchant-preview-title" aria-describedby="merchant-preview-note">
+  <header class="merchant-preview-header">
+    <div>
+      <h2 id="merchant-preview-title">发布前预览</h2>
+      <p id="merchant-preview-note">仅自己可见 · 草稿尚未发布</p>
+    </div>
+    <button id="close-merchant-preview" type="button" class="outline-button" autofocus>返回编辑</button>
+  </header>
+  <p id="merchant-preview-status" role="status">正在加载预览…</p>
+  <iframe id="merchant-preview-frame" title="游客店铺详情预览" hidden></iframe>
+</dialog>
+<dialog id="discard-dialog"><h2>还有未保存的修改</h2><p>可以继续编辑并保存，或放弃本次修改后退出登录。</p><div><button id="keep-editing" class="outline-button">继续编辑</button><button id="discard-changes" class="save-button">放弃并退出</button></div></dialog>
+</div>
+<script src="places.js?v=20261208-auto"></script><script src="category-logos.js?v=20261207"></script><script src="merchant-accounts.js?v=20261213-demo-six"></script><script src="merchant-auth.js?v=20261213"></script><script src="merchant-store.js?v=20261213-login"></script><script src="merchant.js?v=20261213-preview"></script></body></html>
